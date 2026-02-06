@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Valentine | Our Time</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .gradient-text {
+        background: linear-gradient(to right, #fff, #fca5a5);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .floating-heart {
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+        animation: float-up linear forwards;
+      }
+      @keyframes float-up {
+        0% {
+          transform: translateY(110vh) scale(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[#0f0a0a] text-white min-h-screen flex flex-col items-center relative"
+  >
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-[-1]">
+      <div
+        class="absolute top-0 left-0 w-full h-full bg-[url('assets/images/valentine_countdown_bg_place.png')] bg-cover bg-center opacity-20"
+      ></div>
+      <div
+        class="absolute top-1/4 -left-20 w-80 h-80 bg-rose-900 rounded-full blur-[120px] animate-pulse"
+      ></div>
+      <div
+        class="absolute bottom-1/4 -right-20 w-80 h-80 bg-red-900 rounded-full blur-[120px] animate-pulse delay-1000"
+      ></div>
+    </div>
+    <div
+      id="heart-container"
+      class="fixed inset-0 pointer-events-none z-0"
+    ></div>
+
+    <!-- Navigation (Back to Home) -->
+    <a
+      href="home.html"
+      class="absolute top-8 left-8 z-50 glass p-3 rounded-full text-rose-300 hover:text-white transition-colors"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-6 w-6"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M10 19l-7-7m0 0l7-7m-7 7h18"
+        />
+      </svg>
+    </a>
+
+    <main
+      class="relative z-10 container mx-auto px-6 py-20 flex flex-col items-center justify-center min-h-screen"
+    >
+      <div class="text-center mb-16">
+        <span
+          class="text-rose-500 font-semibold tracking-[0.3em] uppercase text-xs mb-4 block"
+          >Since September 4, 2025</span
+        >
+        <h1 class="serif text-4xl md:text-6xl font-medium gradient-text mb-6">
+          مع كل ثانيه حياتي بتحلو اكتر والله 
+        </h1>
+        <div class="w-16 h-[2px] bg-rose-500 mx-auto"></div>
+      </div>
+
+      <!-- Counter Grid -->
+      <div
+        class="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-10 w-full max-w-4xl"
+      >
+        <!-- Years -->
+        <div
+          class="glass p-8 rounded-[2rem] text-center flex flex-col items-center justify-center group hover:bg-white/5 transition-colors"
+        >
+          <span
+            id="years"
+            class="text-5xl md:text-7xl font-bold bg-gradient-to-b from-white to-rose-200 bg-clip-text text-transparent mb-2"
+            >0</span
+          >
+          <span class="text-rose-200/60 uppercase tracking-widest text-xs"
+            >Years</span
+          >
+        </div>
+
+        <!-- Months -->
+        <div
+          class="glass p-8 rounded-[2rem] text-center flex flex-col items-center justify-center group hover:bg-white/5 transition-colors"
+        >
+          <span
+            id="months"
+            class="text-5xl md:text-7xl font-bold bg-gradient-to-b from-white to-rose-200 bg-clip-text text-transparent mb-2"
+            >0</span
+          >
+          <span class="text-rose-200/60 uppercase tracking-widest text-xs"
+            >Months</span
+          >
+        </div>
+
+        <!-- Days -->
+        <div
+          class="glass p-8 rounded-[2rem] text-center flex flex-col items-center justify-center group hover:bg-white/5 transition-colors"
+        >
+          <span
+            id="days"
+            class="text-5xl md:text-7xl font-bold bg-gradient-to-b from-white to-rose-200 bg-clip-text text-transparent mb-2"
+            >0</span
+          >
+          <span class="text-rose-200/60 uppercase tracking-widest text-xs"
+            >Days</span
+          >
+        </div>
+
+        <!-- Hours -->
+        <div
+          class="glass p-8 rounded-[2rem] text-center flex flex-col items-center justify-center group hover:bg-white/5 transition-colors"
+        >
+          <span
+            id="hours"
+            class="text-5xl md:text-7xl font-bold bg-gradient-to-b from-white to-rose-200 bg-clip-text text-transparent mb-2"
+            >0</span
+          >
+          <span class="text-rose-200/60 uppercase tracking-widest text-xs"
+            >Hours</span
+          >
+        </div>
+
+        <!-- Minutes -->
+        <div
+          class="glass p-8 rounded-[2rem] text-center flex flex-col items-center justify-center group hover:bg-white/5 transition-colors"
+        >
+          <span
+            id="minutes"
+            class="text-5xl md:text-7xl font-bold bg-gradient-to-b from-white to-rose-200 bg-clip-text text-transparent mb-2"
+            >0</span
+          >
+          <span class="text-rose-200/60 uppercase tracking-widest text-xs"
+            >Minutes</span
+          >
+        </div>
+
+        <!-- Seconds -->
+        <div
+          class="glass p-8 rounded-[2rem] text-center flex flex-col items-center justify-center border border-rose-500/30 shadow-[0_0_30px_rgba(225,29,72,0.15)] relative overflow-hidden"
+        >
+          <div class="absolute inset-0 bg-rose-500/5 animate-pulse"></div>
+          <span
+            id="seconds"
+            class="text-5xl md:text-7xl font-bold text-rose-400 mb-2 relative z-10"
+            >0</span
+          >
+          <span
+            class="text-rose-200/80 uppercase tracking-widest text-xs relative z-10"
+            >Seconds</span
+          >
+        </div>
+      </div>
+    </main>
+<audio
+        id="bgMusic"
+        src="src/assets/songs/abtdyna.mp3"
+        loop
+        preload="auto"
+        autoplay
+      ></audio>
+    <script>
+
+        const audio = document.getElementById("bgMusic");
+
+      // Function to play audio
+      function playAudio() {
+        if (audio) {
+          audio.play().catch((e) => {
+            console.log("Autoplay prevented:", e);
+          });
+        }
+      }
+
+      // Start playing when the page loads
+      playAudio();
+
+      // Listen for user interactions to allow audio to play
+      document.addEventListener("click", playAudio);
+      document.addEventListener("keydown", playAudio);
+      document.addEventListener("touchstart", playAudio);
+      // Start Date: September 4, 2025 (Month is 0-indexed in JS Date: 0=Jan, 8=Sept)
+      const startDate = new Date(2024, 8, 4);
+
+      function updateCounter() {
+        const now = new Date();
+        let diff = now - startDate;
+
+        // Basic calculations
+        const seconds = Math.floor((diff / 1000) % 60);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+        // Detailed Year/Month logic (Approximation for display)
+        let y = now.getFullYear() - startDate.getFullYear();
+        let m = now.getMonth() - startDate.getMonth();
+        let d = now.getDate() - startDate.getDate();
+
+        if (d < 0) {
+          m--;
+          // Get days in previous month
+          const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+          d += prevMonth.getDate();
+        }
+        if (m < 0) {
+          y--;
+          m += 12;
+        }
+
+        // Update DOM
+        document.getElementById("years").innerText = y;
+        document.getElementById("months").innerText = m;
+        document.getElementById("days").innerText = d;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+      }
+
+      setInterval(updateCounter, 1000);
+      updateCounter();
+
+      // Floating Hearts Logic (Reused)
+      const heartContainer = document.getElementById("heart-container");
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#e11d48"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        heart.style.left = Math.random() * 100 + "%";
+        const duration = Math.random() * 8 + 5;
+        heart.style.animationDuration = duration + "s";
+        heart.style.width = Math.random() * 20 + 10 + "px";
+        heart.style.opacity = Math.random() * 0.5 + 0.1;
+        heartContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000);
+      }
+      setInterval(createHeart, 800);
+    </script>
+  </body>
+</html>

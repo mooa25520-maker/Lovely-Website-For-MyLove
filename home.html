@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Valentine | Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+        transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .floating-heart {
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+        animation: float-up linear forwards;
+      }
+      @keyframes float-up {
+        0% {
+          transform: translateY(110%) scale(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.5;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-10%) scale(1.5) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      .music-btn {
+        box-shadow: 0 0 15px rgba(225, 29, 72, 0.3);
+      }
+      .gradient-text {
+        background: linear-gradient(to right, #fff, #fca5a5);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    </style>
+  </head>
+  <body class="bg-[#0f0a0a] text-white overflow-x-hidden">
+    <!-- Auth Guard Check -->
+    <script>
+      if (localStorage.getItem("val_auth") !== "true")
+        window.location.href = "index.html";
+    </script>
+
+    <!-- Music Control -->
+    <div class="fixed top-8 right-8 z-50">
+      <button
+        id="musicToggle"
+        class="music-btn glass w-14 h-14 rounded-full flex items-center justify-center text-rose-500 hover:text-rose-400 transition-all hover:scale-110 active:scale-95 group relative"
+      >
+        <div
+          class="absolute inset-0 rounded-full bg-rose-500 opacity-0 group-hover:opacity-10 transition-opacity"
+        ></div>
+        <svg
+          id="musicIcon"
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"
+          />
+        </svg>
+      </button>
+      <audio
+        id="bgMusic"
+        src="src/assets/songs/amr.mp3"
+        loop
+        preload="auto"
+        autoplay
+      ></audio>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-5xl mx-auto px-6 py-24 space-y-32">
+      <!-- Hero Section -->
+      <section
+        class="h-[80vh] flex flex-col items-center justify-center text-center reveal"
+      >
+        <span
+          class="text-rose-500 font-semibold tracking-[0.3em] uppercase text-xs mb-6"
+          >Our Eternal Love</span
+        >
+        <h1
+          class="serif text-5xl md:text-8xl font-medium gradient-text mb-8 leading-tight"
+        >
+          Forever Starts <br />
+          With You
+        </h1>
+        <p class="text-rose-100/40 font-light max-w-lg mb-12">
+          Every moment shared is a treasure woven into the fabric of my soul.
+        </p>
+        <div class="animate-bounce">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-6 w-6 text-rose-500/50"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Love Messages Grid -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- Card 1 -->
+        <div
+          class="glass p-10 rounded-[2.5rem] reveal group hover:bg-white/5 transition-colors duration-500"
+        >
+          <div
+            class="h-12 w-12 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 text-rose-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl font-semibold mb-4 text-rose-100">
+           روح قلبي
+          </h3>
+          <p class="text-rose-100/60 leading-relaxed font-light">
+          مش لاقي كلام يوصف حبي ليكي بس بجد حبكككك موووت اولاااا والله وان شاء اقدر اسعدك واعوضك عن كل حاجه وحشه حصاتلك ي روح قلبي  
+          </p>
+        </div>
+        <div
+          class="glass p-10 rounded-[2.5rem] reveal group hover:bg-white/5 transition-colors duration-500"
+        >
+          <div
+            class="h-12 w-12 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 text-rose-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl font-semibold mb-4 text-rose-100">
+            بحبك
+          </h3>
+          <p class="text-rose-100/60 leading-relaxed font-light">
+            بحبك ي فروحه قلبي وبحب كل حاجه فيكي والله ي بتتتت ياريت نخلي عندنا دم ونعرف ان موميين مش بيشوف في الدنيا غير فروحته 
+          </p>
+        </div>
+        <div
+          class="glass p-10 rounded-[2.5rem] reveal group hover:bg-white/5 transition-colors duration-500"
+        >
+          <div
+            class="h-12 w-12 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 text-rose-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl font-semibold mb-4 text-rose-100">
+            الزغنن بتااعيي
+          </h3>
+          <p class="text-rose-100/60 leading-relaxed font-light">
+          بحبك ي زغنن موت والله وهفضل طول عمري بحبك وان شاء الله نكون في بيتنا قريب وافرحك طول عمرك يارب ي روحي 
+
+          </p>
+        </div>
+        <div
+          class="glass p-10 rounded-[2.5rem] reveal group hover:bg-white/5 transition-colors duration-500"
+        >
+          <div
+            class="h-12 w-12 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 text-rose-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl font-semibold mb-4 text-rose-100">
+            اجمل بنوته بتاعتي بردوو
+          </h3>
+          <p class="text-rose-100/60 leading-relaxed font-light">
+            عايز اقولك انك اجمل بوته في الدنبا كلها والله وعمري مشفت ولا عرفت حد في جمال وبرائتك بجد اجمل حاجه في الدنيا كلها 
+          </p>
+        </div>
+        <div
+          class="glass p-10 rounded-[2.5rem] reveal group hover:bg-white/5 transition-colors duration-500"
+        >
+          <div
+            class="h-12 w-12 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 text-rose-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl font-semibold mb-4 text-rose-100">
+            البقرة بتاعتي
+          </h3>
+          <p class="text-rose-100/60 leading-relaxed font-light">
+            اوقات كتير بزعلك وبعيطك و كمان بتنامي زعلانه بسببي بس بجد غصب عني حقك عليا ي نور عيني ودايما خليكي متاكده اني بحبك ي بقرتتتي 
+          </p>
+        </div>
+        <div
+          class="glass p-10 rounded-[2.5rem] reveal group hover:bg-white/5 transition-colors duration-500"
+        >
+          <div
+            class="h-12 w-12 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-6 w-6 text-rose-500"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              />
+            </svg>
+          </div>
+          <h3 class="serif text-2xl font-semibold mb-4 text-rose-100">
+            الحونين بتاااعتي 
+          </h3>
+          <p class="text-rose-100/60 leading-relaxed font-light">
+            انا مش عارف اقولك ايه بس انتي اجمل حاجه حصلت في حياتي بجد عمري ما تخيلت اني ممكن احب حد بالشكل ده بس انتي غيرتي كل حاجه في حياتي 
+            وخليتيني احب  الحياه بجد وخبتيني اقوي لانك دايما في ضهري في كل حاجه ربنا يديمك ليا يارب 
+          </p>
+        </div>
+
+
+      </section>
+
+      <!-- Navigation Links -->
+      <section class="reveal">
+        <div
+          class="glass p-12 md:p-20 rounded-[3rem] text-center border border-rose-500/20 relative overflow-hidden"
+        >
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-rose-900/40 to-black opacity-50"
+          ></div>
+          <div class="relative z-10">
+            <h2 class="serif text-4xl md:text-5xl font-semibold mb-10">
+              Explore Our Love
+            </h2>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+              <button
+                onclick="window.location.href = 'counter.html'"
+                class="bg-rose-600 hover:bg-rose-500 text-white px-10 py-4 rounded-full font-semibold transition-all shadow-xl shadow-rose-900/20 active:scale-95 flex items-center justify-center gap-2"
+              >
+                <span>شوف دا الاول ي ولاا </span>
+              </button>
+              <button
+                onclick="window.location.href = 'memories.html'"
+                class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-10 py-4 rounded-full font-semibold transition-all shadow-xl active:scale-95 flex items-center justify-center gap-2"
+              >
+                <span>حبه حلويااات</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Background Decoration -->
+    <div
+      id="heart-container"
+      class="fixed inset-0 pointer-events-none z-0"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

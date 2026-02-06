@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Valentine | Secret Entrance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        overflow: hidden;
+      }
+      .serif {
+        font-family: "Playfair Display", serif;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.5s ease;
+      }
+      .glow-button {
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .page-transition {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #be123c;
+        z-index: 100;
+        transform: translateY(100%);
+        transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+      }
+      .page-transition.active {
+        transform: translateY(0);
+      }
+      .floating-heart {
+        position: absolute;
+        pointer-events: none;
+        z-index: 0;
+        animation: float-up linear forwards;
+      }
+      @keyframes float-up {
+        0% {
+          transform: translateY(110vh) scale(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+      /* Dynamic Background States */
+      #bg-overlay {
+        transition:
+          background 1s ease,
+          opacity 1s ease;
+      }
+      .bg-dark {
+        background: radial-gradient(circle at center, #1a0a0a 0%, #050505 100%);
+      }
+      .bg-bright {
+        background: radial-gradient(circle at center, #be123c 0%, #881337 100%);
+      }
+
+      .light-glow {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(225, 29, 72, 0.15) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+        filter: blur(80px);
+        transition: all 1s ease;
+        opacity: 0.5;
+      }
+      .correct-glow {
+        background: radial-gradient(
+          circle,
+          rgba(251, 113, 133, 0.4) 0%,
+          transparent 70%
+        );
+        opacity: 0.8;
+        transform: scale(1.5);
+      }
+    </style>
+  </head>
+  <body
+    class="bg-dark text-white min-h-screen flex items-center justify-center relative px-6 transition-colors duration-1000"
+    id="mainBody"
+  >
+    <!-- Background Elements -->
+    <div id="bg-overlay" class="absolute inset-0 z-[-2] bg-dark"></div>
+    <div id="glow-1" class="light-glow -top-20 -left-20"></div>
+    <div id="glow-2" class="light-glow -bottom-20 -right-20"></div>
+
+    <div
+      id="loginCard"
+      class="glass p-10 md:p-14 rounded-[2.5rem] w-full max-w-lg z-10 relative text-center"
+    >
+      <div class="mb-10">
+        <h1
+          class="serif text-3xl md:text-5xl font-bold mb-4 bg-gradient-to-br from-white to-rose-300 bg-clip-text text-transparent"
+        >
+          Private Invitation
+        </h1>
+        <p
+          id="subTitle"
+          class="text-rose-200/50 text-sm tracking-widest uppercase mb-8 transition-colors duration-500"
+        >
+          Verification Required
+        </p>
+      </div>
+
+      <div class="space-y-8 relative">
+        <div class="relative">
+          <input
+            type="text"
+            id="nameInput"
+            dir="auto"
+            autocomplete="off"
+            placeholder="ُEnter Password"
+            class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-5 outline-none focus:border-rose-500/50 transition-all text-white text-center text-lg placeholder-white/20"
+          />
+        </div>
+
+        <div class="relative h-20 flex items-center justify-center">
+          <button
+            id="loginBtn"
+            class="glow-button absolute bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold px-12 py-4 rounded-3xl shadow-xl shadow-rose-900/20 text-lg flex items-center gap-3"
+          >
+            خش قلبي خش  
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="transitionOverlay" class="page-transition"></div>
+
+    <script>
+      const btn = document.getElementById("loginBtn");
+      const input = document.getElementById("nameInput");
+      const overlay = document.getElementById("transitionOverlay");
+      const body = document.getElementById("mainBody");
+      const bgOverlay = document.getElementById("bg-overlay");
+      const glow1 = document.getElementById("glow-1");
+      const glow2 = document.getElementById("glow-2");
+      const card = document.getElementById("loginCard");
+      const subtitle = document.getElementById("subTitle");
+
+      function isCorrect() {
+        const val = input.value.trim().toLowerCase();
+        return val === "فرح" || val === "farah";
+      }
+
+      // Real-time Validation UI logic
+      input.addEventListener("input", () => {
+        if (isCorrect()) {
+          // Bright Romantic Theme
+          bgOverlay.style.background =
+            "radial-gradient(circle at center, #be123c 0%, #4c0519 100%)";
+          glow1.classList.add("correct-glow");
+          glow2.classList.add("correct-glow");
+          card.style.background = "rgba(255, 255, 255, 0.08)";
+          card.style.borderColor = "rgba(255, 113, 133, 0.3)";
+          subtitle.innerText = "Welcome, My Queen ❤️";
+          subtitle.classList.replace("text-rose-200/50", "text-rose-300");
+
+          // Reset button position if it was escaped
+          btn.style.transform = "translate(0, 0)";
+        } else {
+          // Dark Romantic Theme
+          bgOverlay.style.background =
+            "radial-gradient(circle at center, #1a0a0a 0%, #050505 100%)";
+          glow1.classList.remove("correct-glow");
+          glow2.classList.remove("correct-glow");
+          card.style.background = "rgba(255, 255, 255, 0.03)";
+          card.style.borderColor = "rgba(255, 255, 255, 0.1)";
+          subtitle.innerText = "Verification Required";
+          subtitle.classList.replace("text-rose-300", "text-rose-200/50");
+        }
+      });
+
+      function moveButton() {
+        if (isCorrect()) return;
+
+        const x = Math.random() * 260 - 130;
+        const y = Math.random() * 160 - 80;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      }
+
+      btn.addEventListener("mouseenter", moveButton);
+      btn.addEventListener("touchstart", (e) => {
+        if (!isCorrect()) {
+          e.preventDefault();
+          moveButton();
+        }
+      });
+
+      btn.addEventListener("click", () => {
+        if (isCorrect()) {
+          localStorage.setItem("val_auth", "true");
+          overlay.classList.add("active");
+          setTimeout(() => (window.location.href = "home.html"), 800);
+        }
+      });
+
+      // Floating Hearts
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#e11d48"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        heart.style.left = Math.random() * 100 + "%";
+        const duration = Math.random() * 5 + 5;
+        heart.style.animationDuration = duration + "s";
+        heart.style.width = Math.random() * 20 + 10 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), duration * 1000);
+      }
+      setInterval(createHeart, 600);
+    </script>
+  </body>
+</html>
